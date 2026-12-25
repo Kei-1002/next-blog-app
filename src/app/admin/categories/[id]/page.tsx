@@ -12,6 +12,25 @@ type CategoryApiResponse = {
   updatedAt: string;
 };
 
+// ル・ノワール（黒と金：カテゴリを更新）
+const noirButtonClass =
+  "inline-flex items-center justify-center rounded-md border-2 border-amber-500/80 " +
+  "bg-gradient-to-b from-zinc-800 via-neutral-900 to-black text-sm font-bold " +
+  "tracking-wider text-amber-200 shadow-[0_0_8px_rgba(245,158,11,0.3),inset_0_0_6px_rgba(245,158,11,0.2)] " +
+  "transition-all duration-200 " +
+  "hover:border-amber-400 hover:text-amber-100 hover:shadow-[0_0_14px_rgba(251,191,36,0.55),inset_0_0_8px_rgba(251,191,36,0.3)] " +
+  "active:scale-95 disabled:cursor-not-allowed disabled:opacity-50";
+
+// ル・ルージュ（赤と金：削除）
+const rougeButtonClass =
+  "inline-flex items-center justify-center rounded-md border-2 border-amber-500/80 " +
+  "bg-gradient-to-b from-red-800 via-red-900 to-red-950 text-sm font-bold " +
+  "tracking-wider text-amber-200 shadow-[0_0_8px_rgba(220,38,38,0.35),inset_0_0_6px_rgba(245,158,11,0.2)] " +
+  "transition-all duration-200 " +
+  "hover:border-amber-400 hover:from-red-700 hover:via-red-800 hover:to-red-900 hover:text-amber-100 " +
+  "hover:shadow-[0_0_14px_rgba(251,191,36,0.45),inset_0_0_8px_rgba(251,191,36,0.3)] " +
+  "active:scale-95 disabled:cursor-not-allowed disabled:opacity-50";
+
 const Page: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -187,11 +206,7 @@ const Page: React.FC = () => {
         <div className="flex justify-end space-x-2">
           <button
             type="submit"
-            className={cn(
-              "rounded-md px-5 py-1 font-bold",
-              "bg-indigo-500 text-white hover:bg-indigo-600",
-              "disabled:cursor-not-allowed disabled:opacity-50"
-            )}
+            className={cn(noirButtonClass, "px-5 py-1.5")}
             disabled={isSubmitting || newCategoryNameError !== ""}
           >
             カテゴリを更新
@@ -200,11 +215,7 @@ const Page: React.FC = () => {
           <button
             type="button"
             onClick={handleDelete}
-            className={cn(
-              "rounded-md px-5 py-1 font-bold",
-              "bg-red-500 text-white hover:bg-red-600",
-              "disabled:cursor-not-allowed disabled:opacity-50"
-            )}
+            className={cn(rougeButtonClass, "px-5 py-1.5")}
             disabled={isSubmitting}
           >
             削除
